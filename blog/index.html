@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f2ed" />
+  <meta name="description" content="Notes on software, infrastructure, and building dependable digital systems by Muhammad Mahdi." />
+  <title>Notes &amp; Blog — Muhammad Mahdi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--ink:#172033;--cream:#f4f2ed;--paper:#fbfaf7;--lime:#c9ef72;--blue:#dceafd;--pink:#f2d6e5;--line:rgba(23,32,51,.13);--muted:#687085;--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans)}a{color:inherit}.wrap{width:min(100% - 48px,1040px);margin:auto}
+    nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}.brand b{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--ink);border-radius:50%;font:15px var(--mono)}.nav-links{display:flex;gap:24px}.nav-links a{font-size:13px;font-weight:700;text-decoration:none}.nav-links a:hover{text-decoration:underline;text-underline-offset:5px}
+    .hero{padding:90px 0 64px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:30px;background:var(--paper);font:11px var(--mono);letter-spacing:.04em;text-transform:uppercase}.eyebrow i{width:7px;height:7px;border-radius:50%;background:#75b95b}.hero h1{max-width:760px;margin:20px 0 16px;font-size:clamp(54px,9vw,100px);line-height:.95;letter-spacing:-.075em}.hero h1 span{color:#718e42}.hero p{max-width:620px;margin:0;color:var(--muted);font-size:17px;line-height:1.75}
+    .toolbar{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.search{flex:1;min-width:120px;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);font:14px var(--sans)}.search:focus,select:focus{outline:2px solid #718e42;outline-offset:2px}.filter{height:46px;padding:0 34px 0 12px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);font:13px var(--sans)}.count{min-width:82px;color:var(--muted);font:11px var(--mono);text-align:right}
+    .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:24px 0 82px}.post{display:flex;flex-direction:column;min-height:290px;padding:26px;border:1px solid var(--line);border-radius:8px;background:var(--paper);transition:transform .2s,box-shadow .2s}.post:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(23,32,51,.08)}.post-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.tag{padding:6px 9px;border-radius:20px;background:var(--blue);font:10px var(--mono);text-transform:uppercase;letter-spacing:.04em}.number{color:var(--muted);font:11px var(--mono)}.post h2{margin:23px 0 10px;font-size:24px;line-height:1.2;letter-spacing:-.04em}.post p{margin:0;color:var(--muted);font-size:14px;line-height:1.75}.read{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:24px;font-size:13px;font-weight:800;text-decoration:none}.read:hover{text-decoration:underline;text-underline-offset:4px}.empty{grid-column:1/-1;padding:52px 20px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);text-align:center}
+    .note{margin:0 0 70px;padding:24px;border-left:3px solid #718e42;background:rgba(251,250,247,.7);color:var(--muted);font-size:13px;line-height:1.7}.note strong{color:var(--ink)}footer{display:flex;justify-content:space-between;gap:16px;padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+    @media(max-width:620px){.wrap{width:calc(100% - 32px)}nav{height:68px}.nav-links{gap:14px}.nav-links a{font-size:12px}.hero{padding:64px 0 46px}.toolbar{flex-wrap:wrap}.search{flex-basis:100%}.filter{flex:1}.posts{grid-template-columns:1fr;padding-bottom:56px}.post{min-height:250px}footer{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav aria-label="Main navigation"><a class="brand" href="/"><b>M</b><span>Muhammad Mahdi</span></a><div class="nav-links"><a href="/">Portfolio</a><a href="/projects.html">Projects</a><a href="https://github.com/mahdi-reverted">GitHub ↗</a></div></nav>
+    <header class="hero"><div class="eyebrow"><i></i> Field notes &amp; ideas</div><h1>Thoughts on<br/><span>building well.</span></h1><p>Notes on software development, infrastructure, and the small practices that make digital systems more dependable.</p></header>
+    <div class="toolbar" role="search"><input class="search" id="search" type="search" placeholder="Search articles…" aria-label="Search articles"/><select class="filter" id="tag-filter" aria-label="Filter by topic"><option value="all">All topics</option></select><span class="count" id="result-count" aria-live="polite"></span></div>
+    <main class="posts" id="posts" aria-label="Blog articles">
+      <article class="post" data-tags="engineering,operations"><div class="post-top"><span class="tag">Engineering</span><span class="number">01</span></div><h2>Small habits that make systems easier to maintain</h2><p>Clear naming, useful logs, and short operational notes can save time long after the first release. A few practical habits for making software easier to understand and support.</p><a class="read" href="https://github.com/mahdi-reverted/mahdi-reverted.github.io">Read article <span aria-hidden="true">↗</span></a></article>
+      <article class="post" data-tags="web,accessibility"><div class="post-top"><span class="tag">Web</span><span class="number">02</span></div><h2>A more thoughtful checklist for a static website</h2><p>Fast pages are only a start. Responsive layouts, semantic HTML, keyboard access, and useful page descriptions help make a small website work better for more people.</p><a class="read" href="https://github.com/mahdi-reverted/mahdi-reverted.github.io">Read article <span aria-hidden="true">↗</span></a></article>
+      <article class="post" data-tags="infrastructure,operations"><div class="post-top"><span class="tag">Infrastructure</span><span class="number">03</span></div><h2>Backups are only useful when recovery is understood</h2><p>A backup plan should include more than scheduled copies. Document what is protected, where recovery instructions live, and how to verify that important data can be restored.</p><a class="read" href="https://github.com/mahdi-reverted/mahdi-reverted.github.io">Read article <span aria-hidden="true">↗</span></a></article>
+      <p class="empty" id="empty" hidden>No articles match that search. Try another keyword or topic.</p>
+    </main>
+    <aside class="note"><strong>About this blog:</strong> A place for practical notes on technology and the work behind reliable digital services. More articles will be added over time.</aside>
+    <footer><span>© <span id="year"></span> Muhammad Mahdi</span><span>Dhaka, Bangladesh</span></footer>
+  </div>
+  <script>
+    const posts=[...document.querySelectorAll('.post')];
+    const search=document.querySelector('#search');
+    const filter=document.querySelector('#tag-filter');
+    const empty=document.querySelector('#empty');
+    const count=document.querySelector('#result-count');
+    const tags=[...new Set(posts.flatMap(post=>post.dataset.tags.split(',').map(tag=>tag.trim())))].sort();
+    tags.forEach(tag=>{const option=document.createElement('option');option.value=tag;option.textContent=tag[0].toUpperCase()+tag.slice(1);filter.append(option)});
+    function render(){const term=search.value.trim().toLowerCase(),selected=filter.value;let visible=0;posts.forEach(post=>{const matchesText=post.textContent.toLowerCase().includes(term),matchesTag=selected==='all'||post.dataset.tags.split(',').includes(selected);post.hidden=!(matchesText&&matchesTag);if(!post.hidden)visible++});empty.hidden=visible!==0;count.textContent=`${visible} ${visible===1?'article':'articles'}`}
+    search.addEventListener('input',render);filter.addEventListener('change',render);document.querySelector('#year').textContent=new Date().getFullYear();render();
+  </script>
+</body>
+</html>
