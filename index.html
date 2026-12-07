@@ -4,97 +4,109 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#10110f" />
-    <meta name="description" content="The personal page of Mahdi Reverted. Find and connect with Mahdi on LinkedIn." />
-    <title>Mahdi Reverted — Personal Page</title>
+    <meta name="description" content="Mahdi Reverted is a programmer and systems administrator building web applications, data systems, and reliable infrastructure in Bangladesh." />
+    <title>Mahdi Reverted — Programmer &amp; Systems Administrator</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
-      :root {
-        color-scheme: dark;
-        --bg: #10110f;
-        --surface: #181a17;
-        --text: #f3f1e9;
-        --muted: #9c9d93;
-        --line: rgba(243, 241, 233, .12);
-        --lime: #d3fb70;
-        --mono: "DM Mono", monospace;
-        --sans: "DM Sans", sans-serif;
-        --display: "Manrope", sans-serif;
+      :root { color-scheme: dark; --bg:#10110f; --surface:#181a17; --surface-2:#20221e; --text:#f3f1e9; --muted:#a4a59b; --line:rgba(243,241,233,.13); --lime:#d3fb70; --mono:"DM Mono",monospace; --sans:"DM Sans",sans-serif; --display:"Manrope",sans-serif; }
+      * { box-sizing:border-box; }
+      html { scroll-behavior:smooth; }
+      body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); }
+      body::before { position:fixed; inset:0; z-index:-1; content:""; opacity:.12; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E"); }
+      a { color:inherit; }
+      .progress { position:fixed; top:0; left:0; z-index:20; height:2px; width:0; background:var(--lime); }
+      .wrap { width:min(1080px,calc(100% - 48px)); margin-inline:auto; }
+      nav { height:82px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); }
+      .brand { display:flex; align-items:center; gap:11px; text-decoration:none; font-weight:700; letter-spacing:-.03em; }
+      .brand-mark { width:32px; height:32px; display:grid; place-items:center; border-radius:50%; color:var(--bg); background:var(--lime); font:800 15px var(--display); }
+      .nav-link { color:var(--muted); font-size:14px; text-decoration:none; transition:color .2s; }
+      .nav-link:hover, a:hover { color:var(--lime); }
+      .hero { display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:36px; padding:88px 0 72px; }
+      .eyebrow { display:flex; align-items:center; gap:10px; color:var(--lime); font:12px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+      .eyebrow::before { width:22px; height:1px; content:""; background:currentColor; }
+      h1 { margin:24px 0 18px; font:800 clamp(54px,8vw,94px)/.98 var(--display); letter-spacing:-.075em; }
+      h1 span { color:var(--lime); }
+      .intro { max-width:620px; color:var(--muted); font-size:17px; line-height:1.8; }
+      .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:27px; }
+      .button { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:46px; padding:0 17px; border:1px solid var(--lime); border-radius:4px; background:var(--lime); color:#10110f; font-size:14px; font-weight:700; text-decoration:none; transition:transform .2s,background .2s,color .2s; }
+      .button:hover { transform:translateY(-2px); background:transparent; color:var(--lime); }
+      .button.secondary { border-color:var(--line); background:transparent; color:var(--text); }
+      .button.secondary:hover { border-color:var(--lime); color:var(--lime); }
+      .visual { position:relative; display:grid; min-height:300px; place-items:center; }
+      .orbit { position:absolute; width:min(290px,70vw); aspect-ratio:1; border:1px solid var(--line); border-radius:50%; animation:rotate 32s linear infinite; }
+      .orbit::before,.orbit::after { position:absolute; content:""; border-radius:50%; }
+      .orbit::before { width:8px; height:8px; top:13%; right:16%; background:var(--lime); box-shadow:0 0 18px var(--lime); }
+      .orbit::after { width:5px; height:5px; bottom:14%; left:13%; background:#d0a6ff; }
+      .portrait { position:relative; width:205px; aspect-ratio:1; display:grid; place-items:center; border:1px solid rgba(211,251,112,.35); border-radius:50%; background:radial-gradient(circle at 35% 30%,#30352a,#171915 70%); }
+      .portrait span { color:var(--lime); font:800 78px var(--display); letter-spacing:-.1em; transform:translateX(-4px); }
+      .portrait::after { position:absolute; inset:11px; border:1px solid rgba(243,241,233,.1); border-radius:50%; content:""; }
+      .orbit-label { position:absolute; right:0; bottom:5%; padding:10px 12px; border:1px solid var(--line); background:var(--surface); color:var(--muted); font:10px var(--mono); letter-spacing:.08em; }
+      .section { padding:12px 0 84px; }
+      .section-head { display:flex; align-items:center; gap:17px; margin-bottom:22px; }
+      .section-number { color:var(--lime); font:12px var(--mono); }
+      h2 { margin:0; font:700 23px var(--display); letter-spacing:-.04em; }
+      .section-rule { height:1px; flex:1; background:var(--line); }
+      .tablist { display:flex; gap:6px; overflow-x:auto; padding:7px; border:1px solid var(--line); background:var(--surface); }
+      .tab { flex:1; min-width:120px; padding:13px 18px; border:0; border-radius:3px; background:transparent; color:var(--muted); font:600 14px var(--sans); cursor:pointer; transition:background .2s,color .2s; }
+      .tab:hover { color:var(--text); }
+      .tab[aria-selected="true"] { background:var(--lime); color:#10110f; }
+      .tab:focus-visible, a:focus-visible { outline:2px solid var(--lime); outline-offset:3px; }
+      .tab-panel { margin-top:16px; }
+      .tab-panel[hidden] { display:none; }
+      .experience-card,.project-card,.skills-card { border:1px solid var(--line); background:linear-gradient(135deg,rgba(255,255,255,.035),transparent 60%),var(--surface); }
+      .experience-card { padding:27px 30px; margin-bottom:12px; }
+      .company-head { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; margin-bottom:19px; }
+      .company { margin:0 0 4px; font:700 20px var(--display); letter-spacing:-.03em; }
+      .company-meta,.role-meta { color:var(--muted); font-size:13px; }
+      .location { color:var(--muted); font:11px var(--mono); text-align:right; }
+      .role { display:grid; grid-template-columns:190px 1fr; gap:22px; padding:19px 0; border-top:1px solid var(--line); }
+      .role-title { margin:0 0 5px; font-weight:700; }
+      .role-meta { line-height:1.6; }
+      .role-copy p { margin:0 0 12px; color:var(--muted); font-size:14px; line-height:1.75; }
+      .role-copy p:last-child { margin-bottom:0; }
+      .detail-list { display:grid; gap:9px; margin:0; padding:0; list-style:none; }
+      .detail-list li { position:relative; padding-left:19px; color:var(--muted); font-size:14px; line-height:1.7; }
+      .detail-list li::before { position:absolute; left:0; top:1px; content:"✳"; color:var(--lime); font-size:12px; }
+      .project-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+      .project-card { display:flex; flex-direction:column; min-height:180px; padding:21px; }
+      .project-index { color:var(--lime); font:11px var(--mono); }
+      .project-card h3 { margin:12px 0 8px; font:700 16px var(--display); }
+      .project-card p { margin:0 0 15px; color:var(--muted); font-size:13px; line-height:1.7; }
+      .project-card a { align-self:flex-start; margin-top:auto; color:var(--lime); font-size:13px; text-decoration:none; }
+      .project-card a:hover { text-decoration:underline; }
+      .skills-card { padding:27px; }
+      .skill-group + .skill-group { margin-top:23px; padding-top:21px; border-top:1px solid var(--line); }
+      .skill-group h3 { margin:0 0 13px; color:var(--muted); font:11px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+      .chips { display:flex; flex-wrap:wrap; gap:9px; }
+      .chip { padding:9px 12px; border:1px solid var(--line); border-radius:3px; color:var(--text); font-size:13px; }
+      .connect { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:26px 29px; border:1px solid var(--line); background:var(--surface); }
+      .connect p { margin:7px 0 0; color:var(--muted); font-size:14px; }
+      footer { min-height:78px; display:flex; justify-content:space-between; align-items:center; gap:18px; border-top:1px solid var(--line); color:var(--muted); font:11px var(--mono); }
+      @keyframes rotate { to { transform:rotate(360deg); } }
+      @media(max-width:720px) {
+        .wrap { width:min(100% - 36px,560px); }
+        nav { height:70px; }
+        .hero { grid-template-columns:1fr; gap:8px; padding:66px 0 50px; }
+        .hero-copy { text-align:center; }
+        .eyebrow,.actions { justify-content:center; }
+        .intro { margin-inline:auto; }
+        .visual { min-height:270px; }
+        .orbit { width:250px; }
+        .portrait { width:180px; }
+        .portrait span { font-size:68px; }
+        .orbit-label { right:2%; bottom:0; }
+        .section { padding-bottom:60px; }
+        .role { grid-template-columns:1fr; gap:11px; }
+        .company-head { flex-direction:column; }
+        .location { text-align:left; }
+        .experience-card { padding:22px; }
+        .project-grid { grid-template-columns:1fr; }
+        .connect { align-items:flex-start; flex-direction:column; padding:23px; }
+        footer { align-items:flex-start; flex-direction:column; justify-content:center; padding:19px 0; }
       }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
-      body::before { position: fixed; inset: 0; z-index: -1; content: ""; opacity: .14; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"); }
-      a { color: inherit; }
-      .progress { position: fixed; top: 0; left: 0; z-index: 20; height: 2px; width: 0; background: var(--lime); }
-      .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
-      nav { height: 86px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
-      .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 700; letter-spacing: -.03em; }
-      .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; color: var(--bg); background: var(--lime); font-family: var(--display); font-size: 15px; font-weight: 800; }
-      .nav-link { color: var(--muted); font-size: 14px; text-decoration: none; transition: color .2s ease; }
-      .nav-link:hover { color: var(--lime); }
-      .hero { min-height: 610px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 48px; padding-block: 80px 88px; }
-      .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--lime); font: 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-      .eyebrow::before { width: 22px; height: 1px; content: ""; background: currentColor; }
-      h1 { margin: 24px 0 20px; font: 800 clamp(56px, 8vw, 104px)/.98 var(--display); letter-spacing: -.075em; }
-      h1 span { color: var(--lime); }
-      .intro { max-width: 500px; color: var(--muted); font-size: 17px; line-height: 1.8; }
-      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px; }
-      .button { display: inline-flex; gap: 11px; align-items: center; justify-content: center; min-height: 48px; padding: 0 19px; border: 1px solid var(--lime); border-radius: 4px; background: var(--lime); color: #14160f; font-size: 14px; font-weight: 700; text-decoration: none; transition: transform .2s, background .2s, color .2s; }
-      .button:hover { transform: translateY(-3px); background: transparent; color: var(--lime); }
-      .button.secondary { border-color: var(--line); background: transparent; color: var(--text); }
-      .button.secondary:hover { border-color: var(--lime); color: var(--lime); }
-      .arrow { transition: transform .2s; }
-      .button:hover .arrow { transform: translate(3px, -2px); }
-      .visual { position: relative; display: grid; min-height: 360px; place-items: center; }
-      .orbit { position: absolute; width: min(340px, 78vw); aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; animation: rotate 28s linear infinite; }
-      .orbit::before, .orbit::after { position: absolute; content: ""; border-radius: 50%; }
-      .orbit::before { width: 8px; height: 8px; top: 14%; right: 16%; background: var(--lime); box-shadow: 0 0 20px var(--lime); }
-      .orbit::after { width: 5px; height: 5px; bottom: 14%; left: 13%; background: #d0a6ff; }
-      .portrait { position: relative; width: min(245px, 58vw); aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(211,251,112,.35); border-radius: 50%; background: radial-gradient(circle at 30% 25%, #3b472d, #20251b 58%, #171914); box-shadow: 0 0 80px rgba(211,251,112,.08); }
-      .portrait span { color: var(--lime); font: 800 94px var(--display); letter-spacing: -.1em; transform: translateX(-4px); }
-      .portrait::after { position: absolute; inset: 12px; border: 1px solid rgba(243,241,233,.1); border-radius: 50%; content: ""; }
-      .orbit-label { position: absolute; right: 3%; bottom: 10%; padding: 10px 13px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: 11px var(--mono); letter-spacing: .06em; }
-      .section { padding-block: 34px 92px; }
-      .section-head { display: flex; align-items: center; gap: 18px; margin-bottom: 25px; }
-      .section-number { color: var(--lime); font: 12px var(--mono); }
-      h2 { margin: 0; font: 700 24px var(--display); letter-spacing: -.04em; }
-      .section-rule { height: 1px; flex: 1; background: var(--line); }
-      .about-card { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; padding: 34px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(255,255,255,.035), transparent 70%); }
-      .about-card p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.85; }
-      .about-card p strong { color: var(--text); font-weight: 600; }
-      .connect { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 30px 34px; border: 1px solid var(--line); background: var(--surface); }
-      .connect p { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
-      .connect .button { flex-shrink: 0; }
-      footer { min-height: 82px; display: flex; justify-content: space-between; align-items: center; gap: 18px; border-top: 1px solid var(--line); color: var(--muted); font: 11px var(--mono); }
-      .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
-      .reveal.visible { opacity: 1; transform: translateY(0); }
-      .hero-copy { animation: rise .8s .1s both; }
-      .visual { animation: rise 1s .25s both; }
-      @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-      @keyframes rotate { to { transform: rotate(360deg); } }
-      @media (max-width: 760px) {
-        .wrap { width: min(100% - 36px, 560px); }
-        nav { height: 72px; }
-        .hero { grid-template-columns: 1fr; gap: 15px; padding-block: 70px 48px; }
-        .hero-copy { text-align: center; }
-        .eyebrow, .actions { justify-content: center; }
-        .intro { margin-inline: auto; }
-        .visual { min-height: 315px; }
-        .orbit { width: 280px; }
-        .portrait { width: 205px; }
-        .portrait span { font-size: 78px; }
-        .orbit-label { right: 2%; bottom: 5%; }
-        .section { padding-bottom: 66px; }
-        .about-card { grid-template-columns: 1fr; gap: 18px; padding: 24px; }
-        .connect { align-items: flex-start; flex-direction: column; padding: 24px; }
-        footer { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 20px; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-        .reveal { opacity: 1; transform: none; }
-      }
+      @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
     </style>
   </head>
   <body>
@@ -104,48 +116,99 @@
         <a class="brand" href="#home" aria-label="Mahdi Reverted home"><span class="brand-mark">M</span><span>mahdi-reverted</span></a>
         <a class="nav-link" href="https://bd.linkedin.com/in/mahdi-reverted" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </nav>
-
       <main id="home">
         <section class="hero" aria-labelledby="page-title">
           <div class="hero-copy">
-            <div class="eyebrow">A little about me</div>
+            <div class="eyebrow">Programmer · Systems administrator · Bangladesh</div>
             <h1 id="page-title">Mahdi<br /><span>Reverted.</span></h1>
-            <p class="intro">Welcome to my corner of the web. I’m Mahdi—this is my personal page. Find my professional profile and connect with me on LinkedIn.</p>
+            <p class="intro">I build web applications and data-driven systems, and keep the infrastructure behind them running. My work spans public-sector education technology, application development, Linux operations, DevOps, and ICT capacity building.</p>
             <div class="actions">
-              <a class="button" href="https://bd.linkedin.com/in/mahdi-reverted" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
-              <a class="button secondary" href="#about">A bit more <span class="arrow" aria-hidden="true">↓</span></a>
+              <a class="button" href="https://bd.linkedin.com/in/mahdi-reverted" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+              <a class="button secondary" href="#portfolio">Explore my work <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <div class="visual" aria-label="Decorative initials illustration">
-            <div class="orbit" aria-hidden="true"></div>
-            <div class="portrait" aria-hidden="true"><span>MR</span></div>
-            <div class="orbit-label">PERSONAL PROFILE · <span id="local-time">HELLO</span></div>
+          <div class="visual" aria-label="Decorative initials illustration"><div class="orbit" aria-hidden="true"></div><div class="portrait" aria-hidden="true"><span>MR</span></div><div class="orbit-label">BASED IN DHAKA · <span id="local-time">BANGLADESH</span></div></div>
+        </section>
+
+        <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+          <div class="section-head"><span class="section-number">01 /</span><h2 id="portfolio-title">Portfolio</h2><span class="section-rule"></span></div>
+          <div class="tablist" role="tablist" aria-label="Portfolio sections">
+            <button class="tab" id="tab-experience" role="tab" aria-selected="true" aria-controls="panel-experience" tabindex="0">Experience</button>
+            <button class="tab" id="tab-projects" role="tab" aria-selected="false" aria-controls="panel-projects" tabindex="-1">Selected projects</button>
+            <button class="tab" id="tab-skills" role="tab" aria-selected="false" aria-controls="panel-skills" tabindex="-1">Skills</button>
+          </div>
+
+          <div class="tab-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" tabindex="0">
+            <article class="experience-card">
+              <div class="company-head"><div><h3 class="company">BANBEIS</h3><div class="company-meta">Full-time · 9 yrs 3 mos</div></div><div class="location">Dhaka, Bangladesh · On-site</div></div>
+              <div class="role">
+                <div><h4 class="role-title">Programmer</h4><div class="role-meta">Feb 2025 – Aug 2026<br />1 yr 7 mos</div></div>
+                <div class="role-copy"><ul class="detail-list">
+                  <li>Lead and coordinate the ICT Department, supporting institutional IT operations and digital transformation initiatives.</li>
+                  <li>Manage and maintain the data center, infrastructure, services, system availability, and operational support.</li>
+                  <li>Develop and maintain web applications and APIs using Laravel, FastAPI, Node.js, and other modern technologies.</li>
+                  <li>Administer Linux servers, including deployment, configuration, system services, security, monitoring, and troubleshooting.</li>
+                  <li>Manage DevOps and Kubernetes environments for application deployment, service management, scaling, and maintenance.</li>
+                  <li>Manage databases and support administration, optimization, backups, and data management.</li>
+                  <li>Build reports, dashboards, and data-driven information systems for institutional and administrative needs.</li>
+                  <li>Deliver ICT training for secondary and higher-secondary teachers and government officers; develop training manuals, course materials, and instructional guides.</li>
+                  <li>Implement AI and machine-learning solutions for educational data analysis, predictive analytics, and actionable insights.</li>
+                  <li>Support data-driven improvements to educational information management, reporting, and decision-making.</li>
+                </ul></div>
+              </div>
+              <div class="role">
+                <div><h4 class="role-title">Assistant Programmer</h4><div class="role-meta">Jun 2017 – Feb 2025<br />7 yrs 9 mos</div></div>
+                <div class="role-copy"><p>Developed applications for the organization, including education surveys, school assessment, institute search, employee services, grievance redress, and recruitment. See selected projects for links and details.</p><p><strong>Technologies:</strong> Vue.js, CakePHP, and related web development tools.</p></div>
+              </div>
+            </article>
+            <article class="experience-card">
+              <div class="company-head"><div><h3 class="company">Fitnessplus Bangladesh</h3><div class="company-meta">Senior System Administrator · Part-time · Mar 2018 – Oct 2020 · 2 yrs 8 mos</div></div><div class="location">Gulshan, Dhaka, Bangladesh</div></div>
+              <div class="role-copy"><p>Built and administered technology solutions for one of Bangladesh’s large gymnasium organizations.</p><ul class="detail-list">
+                <li><strong>Gym management system:</strong> Developed with CakePHP for member and staff profiles, gym information, payments, income and expenses, and attendance synchronized from ZKTeco devices. Integrated fingerprint attendance account management with ZKTeco using SOAP.</li>
+                <li><strong>Biometric attendance and access management:</strong> Managed ZKTeco F18 accounts from the website, provided real-time access alerts and dashboard details, and blocked expired accounts based on payment status.</li>
+                <li><strong>Company website:</strong> Replaced the previous static website with a WordPress site and moved applications to DigitalOcean with domain configuration.</li>
+              </ul></div>
+            </article>
+            <article class="experience-card">
+              <div class="company-head"><div><h3 class="company">Aan-Nahl Software Limited</h3><div class="company-meta">Software Engineer · Mar 2015 – May 2017 · 2 yrs 3 mos</div></div><div class="location">Bonasre, Dhaka</div></div>
+              <div class="role-copy"><ul class="detail-list">
+                <li>Developed websites and web applications with WordPress (plugins and themes), Core PHP, CakePHP, MySQL, HTML5, XML, CSS3, JavaScript, Ajax, jQuery, JSON, SOAP, and APIs.</li>
+                <li>Worked on database design, responsive application design, cross-browser compatibility, code optimization, security, and fraud protection.</li>
+                <li>Used Git, Bitbucket, and Asana for source control and project management; reviewed performance-impacting changes and troubleshot application issues.</li>
+                <li>Translated client needs into technical requirements, researched software tools, provided technical support, tested and debugged programs, and assisted other programmers.</li>
+              </ul></div>
+            </article>
+          </div>
+
+          <div class="tab-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" tabindex="0" hidden>
+            <div class="project-grid">
+              <article class="project-card"><span class="project-index">01 / EDUCATION DATA</span><h3>Annual Educational Survey</h3><p>Survey application for the Ministry of Education.</p><a href="http://202.72.235.210/ban_survey/public/" target="_blank" rel="noopener noreferrer">Open application ↗</a></article>
+              <article class="project-card"><span class="project-index">02 / EDUCATION DATA</span><h3>Primary School Re-Opening Assessment</h3><p>Assessment application for primary schools after COVID-19.</p><a href="http://202.72.235.210/primary-pec" target="_blank" rel="noopener noreferrer">Open application ↗</a></article>
+              <article class="project-card"><span class="project-index">03 / PUBLIC SERVICE</span><h3>Institute Search</h3><p>Search tool for educational institutions.</p><a href="http://202.72.235.210/ban_survey/public/institute-search" target="_blank" rel="noopener noreferrer">Search institutes ↗</a></article>
+              <article class="project-card"><span class="project-index">04 / STAFF SERVICES</span><h3>Personal Data Sheet (PDS)</h3><p>Personal data sheet system for Ministry of Education employees.</p><a href="http://202.72.235.210/pds/" target="_blank" rel="noopener noreferrer">Open application ↗</a></article>
+              <article class="project-card"><span class="project-index">05 / PUBLIC SERVICE</span><h3>Service Box (Sheba Box)</h3><p>Grievance redress system.</p><a href="http://202.72.235.210/sebabox/" target="_blank" rel="noopener noreferrer">Open application ↗</a></article>
+              <article class="project-card"><span class="project-index">06 / RECRUITMENT</span><h3>Job Corner</h3><p>Recruitment solution for job applications.</p><a href="http://202.72.235.210/survey-job/public/" target="_blank" rel="noopener noreferrer">Open application ↗</a></article>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" hidden>
+            <div class="skills-card">
+              <div class="skill-group"><h3>Development</h3><div class="chips"><span class="chip">Laravel</span><span class="chip">FastAPI</span><span class="chip">Node.js</span><span class="chip">Vue.js</span><span class="chip">CakePHP</span><span class="chip">Core PHP</span><span class="chip">WordPress</span><span class="chip">JavaScript</span><span class="chip">HTML &amp; CSS</span><span class="chip">REST APIs</span></div></div>
+              <div class="skill-group"><h3>Infrastructure &amp; data</h3><div class="chips"><span class="chip">Linux administration</span><span class="chip">DevOps</span><span class="chip">Kubernetes</span><span class="chip">Data center operations</span><span class="chip">Database administration</span><span class="chip">MySQL</span><span class="chip">ZKTeco</span><span class="chip">DigitalOcean</span></div></div>
+              <div class="skill-group"><h3>Data &amp; collaboration</h3><div class="chips"><span class="chip">AI &amp; machine learning</span><span class="chip">Educational data analysis</span><span class="chip">Reporting &amp; dashboards</span><span class="chip">ICT training</span><span class="chip">Git</span><span class="chip">Bitbucket</span><span class="chip">Asana</span></div></div>
+            </div>
           </div>
         </section>
 
-        <section class="section reveal" id="about" aria-labelledby="about-title">
-          <div class="section-head"><span class="section-number">01 /</span><h2 id="about-title">A little introduction</h2><span class="section-rule"></span></div>
-          <div class="about-card">
-            <p><strong>Hi, I’m Mahdi Reverted.</strong> Thanks for stopping by. This page is a small introduction and a place to find my professional profile.</p>
-            <p>Want to know more about my background, experience, and what I’m working on? Visit my <a href="https://bd.linkedin.com/in/mahdi-reverted" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>—and say hello.</p>
-          </div>
-        </section>
-
-        <section class="section reveal" aria-labelledby="connect-title">
+        <section class="section" aria-labelledby="connect-title">
           <div class="section-head"><span class="section-number">02 /</span><h2 id="connect-title">Let’s connect</h2><span class="section-rule"></span></div>
-          <div class="connect">
-            <div><h2>Find me on LinkedIn</h2><p>Visit my profile to see my details and get in touch.</p></div>
-            <a class="button" href="https://bd.linkedin.com/in/mahdi-reverted" target="_blank" rel="noopener noreferrer">Open profile <span class="arrow" aria-hidden="true">↗</span></a>
-          </div>
+          <div class="connect"><div><h2>Have a project or opportunity?</h2><p>Get in touch or explore my professional profile.</p></div><a class="button" href="https://bd.linkedin.com/in/mahdi-reverted" target="_blank" rel="noopener noreferrer">Find me on LinkedIn <span aria-hidden="true">↗</span></a></div>
         </section>
       </main>
-
-      <footer><span>© <span id="year"></span> Mahdi Reverted</span><span>Made for the web, with care.</span></footer>
+      <footer><span>© <span id="year"></span> Mahdi Reverted</span><span>Built with care · Dhaka, Bangladesh</span></footer>
     </div>
     <script>
-      const year = document.querySelector('#year');
-      year.textContent = new Date().getFullYear();
-
+      document.querySelector('#year').textContent = new Date().getFullYear();
       const progress = document.querySelector('#progress');
       const updateProgress = () => {
         const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -154,22 +217,29 @@
       window.addEventListener('scroll', updateProgress, { passive: true });
       updateProgress();
 
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      const activateTab = (tab, moveFocus = false) => {
+        tabs.forEach((item) => {
+          const selected = item === tab;
+          item.setAttribute('aria-selected', String(selected));
+          item.tabIndex = selected ? 0 : -1;
+          document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
         });
-      }, { threshold: 0.15 });
-      document.querySelectorAll('.reveal').forEach((section) => revealObserver.observe(section));
-
-      const localTime = document.querySelector('#local-time');
-      const greet = () => {
-        const hour = new Date().getHours();
-        localTime.textContent = hour < 12 ? 'GOOD MORNING' : hour < 18 ? 'GOOD AFTERNOON' : 'GOOD EVENING';
+        if (moveFocus) tab.focus();
       };
-      greet();
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (event) => {
+          let nextIndex = index;
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          activateTab(tabs[nextIndex], true);
+        });
+      });
     </script>
   </body>
 </html>
